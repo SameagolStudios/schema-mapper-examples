@@ -1,6 +1,8 @@
 # Schema Mapper examples
 
-[Install for MCP or Gemini CLI](CLIENTS.md) · [Download v1.0.1](https://github.com/SameagolStudios/contentsweep-schema-mapper-examples/releases/tag/v1.0.1) · [Agent skill](skills/review-schema-mapping/SKILL.md)
+[Sameagol Studios](https://sameagolstudios.com/schema-mapper) · [Setup guide](https://sameagolstudios.com/schema-mapper/docs) · [Sample run](https://sameagolstudios.com/schema-mapper/demo)
+
+[Install for MCP or Gemini CLI](CLIENTS.md) · [Download v1.0.1](https://github.com/SameagolStudios/schema-mapper-examples/releases/tag/v1.0.1) · [Agent skill](skills/review-schema-mapping/SKILL.md)
 
 [Map a vendor CSV without losing leading zeros or decimal precision](docs/map-vendor-csv-exact-values.md). Compare the [input](demo/fixtures/vendor.csv), [reviewed decisions](demo/fixtures/decisions.json) and [expected rows](demo/fixtures/expected.jsonl).
 
