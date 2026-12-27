@@ -21,7 +21,7 @@
     "sha256": "4ea69f778ead38b543ac4df32f4b0b8726ff3d02d47d7bfc048011babb4bd5d8"
   },
   "skill": "review-schema-mapping",
-  "repository": "https://github.com/SameagolStudios/contentsweep-schema-mapper-examples",
+  "repository": "https://github.com/SameagolStudios/schema-mapper-examples",
   "pricing": "Local CLI/SDK/MCP and hosted preview/validation are free. Optional hosted approved artifact download is $9 once; no subscription.",
   "scope": "Field mapping and exact decimal preservation for synthetic vendor records.",
   "cases": [
