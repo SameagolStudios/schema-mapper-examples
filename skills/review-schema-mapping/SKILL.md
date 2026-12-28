@@ -49,6 +49,6 @@ Guides: https://schema.contentsweep.ai/guides. Free sample: https://schema.conte
 
 An approved mapping, a reusable transform, exact-value transformed rows and a drift decision. The transform uses the matching runtime.
 
-[Example inputs, setup and recorded output](https://schema.contentsweep.ai/integrate#workflow-handoff).
+[Setup guide](https://sameagolstudios.com/schema-mapper/docs) · [Sample inputs and results](https://sameagolstudios.com/schema-mapper/demo) · [Synthetic ZIP](https://mcp.sameagolstudios.com/schema-mapper/demo/demo.zip)
 
 <!-- contentsweep-workflow-handoff:end -->
