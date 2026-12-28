@@ -1,6 +1,8 @@
 # Schema Mapper examples
 
-[Sameagol Studios](https://sameagolstudios.com/schema-mapper) · [Setup guide](https://sameagolstudios.com/schema-mapper/docs) · [Sample run](https://sameagolstudios.com/schema-mapper/demo)
+[Sameagol Studios](https://sameagolstudios.com/schema-mapper) · [Setup guide](https://sameagolstudios.com/schema-mapper/docs) · [Sample run](https://sameagolstudios.com/schema-mapper/demo) · [Synthetic sample ZIP](https://mcp.sameagolstudios.com/schema-mapper/demo/demo.zip)
+
+[Studio 1.0.2 prerelease](https://github.com/SameagolStudios/schema-mapper-examples/releases/tag/v1.0.2) includes local MCP and Gemini CLI packages for Apple Silicon macOS and x86-64 Linux. Keep your existing setup until you verify the new one.
 
 [Install for MCP or Gemini CLI](CLIENTS.md) · [Download v1.0.1](https://github.com/SameagolStudios/schema-mapper-examples/releases/tag/v1.0.1) · [Agent skill](skills/review-schema-mapping/SKILL.md)
 
@@ -31,4 +33,4 @@ python demo/run.py --mode local --command "$(command -v schema-map-mcp)" --outpu
 
 Use only the supplied synthetic data. The example needs no account, upload or paid call. You can also inspect the [recorded results](demo/expected.json) without installing anything.
 
-[View the full walkthrough](https://schema.contentsweep.ai/demos/vendor-mapping) · [Apache 2.0 license](LICENSE)
+[View the Studio sample](https://sameagolstudios.com/schema-mapper/demo) · [Apache 2.0 license](LICENSE)

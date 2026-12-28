@@ -2,7 +2,15 @@
 
 Review a flat-file mapping and its scope before using the approved mapping with another delivery. Use Python 3.12 on Apple Silicon macOS or x86_64 Linux for the packaged downloads. Review the exact mapping fingerprint and scope before transforming a file. A new set of headers needs a new review.
 
-## MCP bundle
+## Optional Studio prerelease
+
+[Version 1.0.2](https://github.com/SameagolStudios/schema-mapper-examples/releases/tag/v1.0.2) includes the local MCP bundle and Gemini CLI archives for Apple Silicon macOS and x86-64 Linux. Verify the downloaded file before opening it. Test in a separate client profile and keep your stable configuration until the new setup works.
+
+~~~text
+7372bd422f3a6c8164737b740c1962865c4ab8adc177e02cc9fec1fcf589f55e  schema-mapper-1.0.2.mcpb
+~~~
+
+## Stable 1.0.1 MCP bundle
 
 Download the [v1.0.1 MCP bundle](https://github.com/SameagolStudios/schema-mapper-examples/releases/download/v1.0.1/contentsweep-schema-mapper-1.0.1.mcpb) and check its SHA-256 before opening it in a compatible client.
 
