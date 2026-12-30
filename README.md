@@ -12,6 +12,24 @@ The first row keeps the identifier `000401` and credit limit `123456789012.12345
 
 See the [reference client](integrations/schema-mapper/reference_client.py), [additional examples](examples/schema-mapper) and [recorded output](demo/recorded/transformed.json).
 
+## Which email should a CSV mapping use for an invoice?
+
+A required field called `email` can accept either of two perfectly valid addresses. Open [the two-column example](examples/schema-mapper/ambiguous.csv) and [its target schema](examples/schema-mapper/ambiguous.schema.json). The schema requires one string. It says nothing about who should receive an invoice.
+
+From the examples repository root, run this small preview with Python 3. It shows what each proposed choice would send to the destination field. It sends no mail.
+
+```python
+import csv, json
+with open("examples/schema-mapper/ambiguous.csv", newline="") as f:
+    row = next(csv.DictReader(f))
+for column in ("billing_email", "shipping_email"):
+    print(column, json.dumps({"email": row[column]}))
+```
+
+Schema Mapper returns `review_required` on the unresolved pair. For a fictional invoice export whose owner explicitly chose `billing_email`, the reviewed mapping produces `{"email": "billing@example.invalid"}`. Choosing `shipping_email` for a separate delivery workflow produces `{"email": "shipping@example.invalid"}`. Both outputs fit the schema.
+
+Write down the destination’s purpose and the approved source column together. If nobody can confirm the recipient, leave the mapping unresolved. For a larger example, follow [the vendor sample](https://sameagolstudios.com/schema-mapper/demo) from a proposed mapping to a reviewed output.
+
 ## Run the example locally
 
 Use Python 3.12 in a new virtual environment. Download the [free local wheel](https://schema.contentsweep.ai/runtime/download) and verify its SHA-256 before installing. Run the following from the example repository root on macOS or Linux.
