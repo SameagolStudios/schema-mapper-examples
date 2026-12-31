@@ -52,3 +52,26 @@ python demo/run.py --mode local --command "$(command -v schema-map-mcp)" --outpu
 Use only the supplied synthetic data. The example needs no account, upload or paid call. You can also inspect the [recorded results](demo/expected.json) without installing anything.
 
 [View the Studio sample](https://sameagolstudios.com/schema-mapper/demo) · [Apache 2.0 license](LICENSE)
+
+## Does CSV-to-JSON preserve the digits in a high-precision amount?
+
+A decimal identifier and a money-like value need different treatment. The [vendor sample](https://sameagolstudios.com/schema-mapper/demo) includes an account code with leading zeros and a credit limit with nine fractional digits. Inspect the output using Python 3 from the extracted sample.
+
+```python
+from decimal import Decimal
+import json
+from pathlib import Path
+
+line = Path("fixtures", "expected.jsonl").read_text().splitlines()[0]
+exact = json.loads(line, parse_float=Decimal)
+ordinary = json.loads(line)
+print(repr(exact["customer_id"]))
+print(exact["credit_limit"])
+print(ordinary["credit_limit"])
+```
+
+The first field is still `'000401'`. The decimal-aware parse reads `123456789012.123456789` from the JSONL. Python’s default binary float prints `123456789012.12346`. This is a reader-side change even though both readers opened the same bytes.
+
+Keep IDs as strings and assess the destination’s numeric precision before approving the import. If exact decimal values need to survive, test a round trip with a decimal-aware reader or agree on a string or fixed-scale representation with the destination owner. Keep the original JSONL and compare the destination result before relying on it.
+
+[Download the CSV, reviewed mapping decisions and expected JSONL](https://sameagolstudios.com/schema-mapper/demo).
