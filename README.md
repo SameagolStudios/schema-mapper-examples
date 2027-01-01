@@ -75,3 +75,23 @@ The first field is still `'000401'`. The decimal-aware parse reads `123456789012
 Keep IDs as strings and assess the destination’s numeric precision before approving the import. If exact decimal values need to survive, test a round trip with a decimal-aware reader or agree on a string or fixed-scale representation with the destination owner. Keep the original JSONL and compare the destination result before relying on it.
 
 [Download the CSV, reviewed mapping decisions and expected JSONL](https://sameagolstudios.com/schema-mapper/demo).
+
+## Can a second vendor reuse the first vendor’s CSV mapping approval?
+
+Two vendor feeds can have the same headers and different business meanings. In the [Schema Mapper example](https://sameagolstudios.com/schema-mapper/demo), an approved mapping carries a user, vendor and domain. A matching source structure is useful evidence for reuse within that scope.
+
+Run this Python 3 check beside the extracted `expected.json`. It compares the recorded scope with a hypothetical second vendor. It reads the receipt only.
+
+```python
+import json
+from pathlib import Path
+
+mapping = json.loads(Path("expected.json").read_text())["result"]["approved_mapping"]
+scope = mapping["scope"]
+for candidate in (scope, dict(scope, vendor="second-vendor")):
+    print(candidate["vendor"], candidate == scope)
+```
+
+The reviewed vendor matches its own scope. The second vendor does not. In a local control with the exact same CSV and approval, the transform succeeds with the recorded scope and refuses a different vendor. Ask who has authority to decide the field meanings for the second supplier. Confirm those meanings and approve its own mapping before accepting output. A saved decision for one supplier can inform that review.
+
+[See the sample mapping and its recorded approval](https://sameagolstudios.com/schema-mapper/demo).
