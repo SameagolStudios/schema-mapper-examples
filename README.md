@@ -95,3 +95,25 @@ for candidate in (scope, dict(scope, vendor="second-vendor")):
 The reviewed vendor matches its own scope. The second vendor does not. In a local control with the exact same CSV and approval, the transform succeeds with the recorded scope and refuses a different vendor. Ask who has authority to decide the field meanings for the second supplier. Confirm those meanings and approve its own mapping before accepting output. A saved decision for one supplier can inform that review.
 
 [See the sample mapping and its recorded approval](https://sameagolstudios.com/schema-mapper/demo).
+
+## Does a changed customer name need a new CSV mapping approval?
+
+An approved mapping can still be appropriate when a value changes. Compare the two deliveries in the [Schema Mapper vendor example](https://sameagolstudios.com/schema-mapper/demo). The later file updates a name under the same header. The account code stays the same.
+
+Run Python 3 from the extracted sample next to `expected.json`. It checks the recorded results.
+
+```python
+import json
+from pathlib import Path
+
+cases = json.loads(Path("expected.json").read_text())["result"]
+original = cases["transformed"]
+for name, case in (("first", original), ("later", cases["reuse"])):
+    row = case["records"][0]
+    same = case["receipt"]["mapping_fingerprint"] == original["receipt"]["mapping_fingerprint"]
+    print(name, row["customer_id"], row["first_name"], same)
+```
+
+Expect `first 000401 Ada True` and `later 000401 Ada Updated True`. The approved mapping is reused in the same scope, and the output takes the new name from the later file. Verify the expected output and check the original identifier before writing it downstream. A renamed source column is a different case: inspect the drift result and review a new mapping before transforming that delivery.
+
+[Try the two CSVs and see the drift control](https://sameagolstudios.com/schema-mapper/demo).
